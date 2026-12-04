@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Picture Greeting Studio! — Grade 3 English</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --font-display: 'Trebuchet MS', 'Comic Sans MS', 'Arial Rounded MT Bold', system-ui, sans-serif;
+      --font-body: 'Trebuchet MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(254, 240, 138, 0.72), transparent 36%),
+        radial-gradient(circle at 88% 15%, rgba(125, 211, 252, 0.68), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(167, 243, 208, 0.65), transparent 45%),
+        linear-gradient(155deg, #f0f9ff 0%, #fefce8 52%, #ecfdf5 100%);
+      min-height: 100vh;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-studio {
+      font-family: var(--font-display);
+      letter-spacing: 0.01em;
+    }
+
+    .btn-studio {
+      min-height: 44px;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.14s ease, background-color 0.14s ease;
+    }
+
+    .btn-studio:hover:not(:disabled) {
+      filter: brightness(1.03);
+      transform: translateY(-2px);
+    }
+
+    .btn-studio:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    @keyframes popCard {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-pop-card {
+      animation: popCard 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatSoft {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    .animate-float-soft {
+      animation: floatSoft 3s ease-in-out infinite;
+    }
+
+    @keyframes wiggleRetry {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .animate-wiggle-retry {
+      animation: wiggleRetry 0.28s ease-in-out;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #fef9c3;
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #f59e0b;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-300 selection:text-slate-900">
+  <div id="app" class="max-w-6xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 min-h-screen flex flex-col justify-between gap-5">
+    <!-- Top Header -->
+    <header class="bg-white/95 backdrop-blur border-4 border-amber-300 rounded-3xl px-4 sm:px-6 py-3.5 shadow-[0_7px_0_#facc15]">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand Logo & Title -->
+        <button
+          type="button"
+          id="btn-logo-home"
+          class="btn-studio flex items-center gap-3 text-left rounded-2xl p-1 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300"
+          title="Back to Round 1 / Studio Start"
+        >
+          <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-400 to-rose-400 text-white flex items-center justify-center text-2xl shadow-[0_4px_0_#c2410c] shrink-0">
+            🖼️
+          </span>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="font-studio text-xl sm:text-2xl font-bold text-slate-900 leading-tight">
+                Picture Greeting Studio!
+              </h1>
+              <span class="bg-sky-100 text-sky-900 border border-sky-300 font-bold text-xs px-2.5 py-0.5 rounded-full">
+                Grade 3 English
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-slate-600">
+              Learn greetings, feelings &amp; partings with bright picture clues!
+            </p>
+          </div>
+        </button>
+
+        <!-- Header Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- ID Translation Toggle (Default OFF) -->
+          <button
+            type="button"
+            id="btn-toggle-id"
+            class="btn-studio bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-400 font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-2xl shadow-[0_3px_0_#d97706] flex items-center gap-1.5"
+            aria-pressed="false"
+            title="Show or hide Indonesian translations"
+          >
+            <span>🇮🇩</span>
+            <span id="id-toggle-label">ID Translation: OFF</span>
+          </button>
+
+          <!-- Web Audio SFX Toggle -->
+          <button
+            type="button"
+            id="btn-toggle-sfx"
+            class="btn-studio bg-violet-100 hover:bg-violet-200 text-violet-950 border-2 border-violet-300 font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-2xl shadow-[0_3px_0_#7c3aed] flex items-center gap-1.5"
+            aria-pressed="true"
+            title="Toggle sound effects"
+          >
+            <span id="sfx-icon">🔊</span>
+            <span id="sfx-label">SFX: ON</span>
+          </button>
+
+          <!-- Picture Guide Modal Button -->
+          <button
+            type="button"
+            id="btn-open-guide"
+            class="btn-studio bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-2xl shadow-[0_4px_0_#0369a1] flex items-center gap-1.5"
+          >
+            <span>📖</span>
+            <span>Picture Guide</span>
+          </button>
+
+          <!-- Stage Picker / Reset Control -->
+          <div class="flex items-center gap-1.5 bg-slate-100 border-2 border-slate-300 rounded-2xl px-2.5 py-1">
+            <label for="stage-picker" class="text-xs font-extrabold text-slate-700 hidden sm:inline">Round:</label>
+            <select
+              id="stage-picker"
+              aria-label="Choose a round from 1 to 12"
+              class="bg-white border border-slate-300 rounded-xl px-2 py-1.5 text-xs sm:text-sm font-extrabold text-slate-900 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+            >
+              <!-- Populated dynamically -->
+            </select>
+            <button
+              type="button"
+              id="btn-reset-studio"
+              class="btn-studio bg-rose-100 hover:bg-rose-200 text-rose-900 border border-rose-300 font-extrabold text-xs px-2.5 py-1.5 rounded-xl"
+              title="Reset score, stars, and progress"
+            >
+              ↺ Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Score & Stars Progress Bar -->
+      <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex-1 max-w-xl">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-800 mb-1">
+            <span>⭐ Stars: <span id="stars-text">0 / 12</span></span>
+            <span>🏆 Score: <span id="score-text">0</span> pts</span>
+          </div>
+          <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+            <div
+              id="stars-progress-bar"
+              class="h-full bg-gradient-to-r from-sky-400 via-amber-400 to-emerald-500 transition-all duration-300"
+              style="width: 0%;"
+            ></div>
+          </div>
+        </div>
+
+        <p id="audio-status-note" class="text-xs sm:text-sm font-bold text-slate-700">
+          Tap any speaker button to hear clear English pronunciation!
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Interactive Stage -->
+    <main id="studio-main" class="flex-1 flex flex-col justify-center">
+      <!-- Rendered dynamically -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs sm:text-sm font-bold text-slate-600">
+      Picture Greeting Studio! • 12 Visual Rounds across 3 Playful Modes • Grade 3 English
+    </footer>
+  </div>
+
+  <!-- Picture Guide Modal (Illustrated Scenes + Budi & Sita Short Dialogue) -->
+  <div
+    id="guide-modal"
+    class="fixed inset-0 z-50 hidden bg-slate-950/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="guide-modal-title"
+  >
+    <div class="bg-white border-4 border-sky-400 rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-pop-card">
+      <div class="bg-gradient-to-r from-sky-400 via-amber-300 to-emerald-400 px-5 py-4 flex items-center justify-between gap-3">
+        <div>
+          <h2 id="guide-modal-title" class="font-studio text-xl sm:text-2xl font-bold text-slate-950">
+            📖 Picture Greeting Guide &amp; Budi &amp; Sita Dialogue
+          </h2>
+          <p class="text-xs sm:text-sm font-extrabold text-slate-800">
+            Tap any phrase to hear English pronunciation • Toggle ID Translation in the header for Indonesian
+          </p>
+        </div>
+        <button
+          type="button"
+          id="btn-close-guide"
+          class="btn-studio bg-white hover:bg-rose-50 text-slate-900 font-extrabold w-11 h-11 rounded-2xl shadow-[0_3px_0_#cbd5e1] flex items-center justify-center text-lg shrink-0"
+          aria-label="Close Picture Guide"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="guide-content" class="p-4 sm:p-6 overflow-y-auto custom-scroll space-y-6">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // TRANSLATION DICTIONARY & AUDIO ENGINE (WEB AUDIO + SPEECH SYNTHESIS)
+    // =========================================================================
+    const ID_TRANSLATIONS = {
+      'Good morning!': 'Selamat pagi!',
+      'Good afternoon!': 'Selamat siang/sore!',
+      'Good evening!': 'Selamat sore/malam!',
+      'Good night!': 'Selamat malam! (saat berpisah/mau tidur)',
+      'Hello!': 'Halo!',
+      'Hi!': 'Hai!',
+      'Goodbye!': 'Selamat tinggal!',
+      'Bye!': 'Dadah!',
+      'See you!': 'Sampai jumpa!',
+      'See you later!': 'Sampai jumpa nanti!',
+      'How are you?': 'Apa kabar?',
+      'How are you today?': 'Apa kabarmu hari ini?',
+      "I'm fine, thank you.": 'Saya baik, terima kasih.',
+      "I'm good.": 'Saya baik.',
+      'Nice to meet you!': 'Senang bertemu denganmu!',
+      'Nice to meet you too!': 'Senang bertemu denganmu juga!'
+    };
+
+    const state = {
+      currentRoundIndex: 0, // 0..11
+      showIdTranslation: false, // Default OFF so English is front-and-center
+      sfxEnabled: true,
+      score: 0,
+      starsEarned: Array(12).fill(false),
+      guideOpen: false,
+
+      // Per-round interaction state
+      selectedChoice: null, // For Mode 1 & Mode 3
+      builtTiles: [], // For Mode 2
+      feedback: null // { type: 'win' | 'retry', en: string, id: string }
+    };
+
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!state.sfxEnabled) return null;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playSfx(kind) {
+      if (!state.sfxEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (kind === 'chime') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.13, now + idx * 0.08 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.28);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.3);
+          });
+        } else if (kind === 'boing') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(380, now + 0.09);
+          osc.frequency.exponentialRampToValueAtTime(210, now + 0.22);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (kind === 'plop') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(640, now + 0.06);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (kind === 'fanfare') {
+          const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.15, now + idx * 0.1 + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.38);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.1);
+            osc.stop(now + idx * 0.1 + 0.4);
+          });
+        }
+      } catch (err) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    function speakEnglish(phrase, triggerBtn = null) {
+      const statusEl = document.getElementById('audio-status-note');
+      try {
+        if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+          if (statusEl) statusEl.textContent = `Voice not supported here — read aloud: "${phrase}"`;
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(phrase);
+        utter.lang = 'en-US';
+        utter.rate = 0.88;
+        utter.pitch = 1.06;
+
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+        if (enVoice) utter.voice = enVoice;
+
+        if (triggerBtn) {
+          const orig = triggerBtn.dataset.origHtml || triggerBtn.innerHTML;
+          triggerBtn.dataset.origHtml = orig;
+          triggerBtn.innerHTML = '🔉 Speaking...';
+          utter.onend = () => { triggerBtn.innerHTML = orig; };
+          utter.onerror = () => { triggerBtn.innerHTML = orig; };
+        }
+
+        if (statusEl) statusEl.textContent = `Listening to English: "${phrase}"`;
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `Read aloud in English: "${phrase}"`;
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+
+    // =========================================================================
+    // HIGH-CONTRAST SVG ILLUSTRATION LIBRARY FOR KIDS
+    // =========================================================================
+    function renderSceneSvg(sceneKey, compact = false) {
+      const hClass = compact ? 'h-32 sm:h-36' : 'h-44 sm:h-52';
+
+      switch (sceneKey) {
+        case 'morningSunBirds':
+          return `
+            <svg viewBox="0 0 360 180" class="w-full ${hClass} rounded-2xl border-2 border-amber-300 bg-sky-100 select-none" role="img" aria-label="Bright morning sun rising with birds and green hill">
+              <defs>
+                <linearGradient id="skyMorn" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#7dd3fc" />
+                  <stop offset="65%" stop-color="#fef08a" />
+                  <stop offset="100%" stop-color="#fde68a" />
+                </linearGradient>
+              </defs>
+              <rect width="360" height="180" fill="url(#skyMorn)" />
+              <circle cx="82" cy="64" r="34" fill="#facc15" stroke="#ea580c" stroke-width="4" />
+              <line x1="82" y1="12" x2="82" y2="22" stroke="#ea580c" stroke-width="4" stroke-linecap="round" />
+              <line x1="82" y1="106" x2="82" y2="116" stroke="#ea580c" stroke-width="4" stroke-linecap="round" />
+              <line x1="30" y1="64" x2="40" y2="64" stroke="#ea580c" stroke-width="4" stroke-linecap="round" />
+              <line x1="124" y1="64" x2="134" y2="64" stroke="#ea580c" stroke-width="4" stroke-linecap="round" />
+              <line x1="45" y1="27" x2="53" y2="35" stroke="#ea580c" stroke-width="4" stroke-linecap="round" />
+              <line x1="111" y1="93" x2="119" y2="101" stroke="#ea580c" stroke-width="4" stroke-linecap="round" />
+              <path d="M185 46 Q195 36 205 46 Q215 36 225 46" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M235 62 Q243 54 251 62 Q259 54 267 62" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
+              <ellipse cx="180" cy="168" rx="220" ry="38" fill="#4ade80" stroke="#15803d" stroke-width="3" />
+              <text x="195" y="136" font-size="16" font-weight="bold" fill="#0f172a">7:00 AM • MORNING</text>
+            </svg>
+          `;
+
+        case 'afternoonBell':
+          return `
+            <svg viewBox="0 0 360 180" class="w-full ${hClass} rounded-2xl border-2 border-orange-300 bg-amber-50 select-none" role="img" aria-label="High afternoon sun and school bell ringing">
+              <rect width="360" height="180" fill="#fef3c7" />
+              <circle cx="72" cy="52" r="32" fill="#fb923c" stroke="#c2410c" stroke-width="4" />
+              <rect x="175" y="28" width="12" height="24" rx="6" fill="#334155" />
+              <path d="M145 102 C145 64 217 64 217 102 L228 118 L134 118 Z" fill="#facc15" stroke="#0f172a" stroke-width="4" />
+              <circle cx="181" cy="126" r="9" fill="#ea580c" stroke="#0f172a" stroke-width="3" />
+              <path d="M242 74 Q256 92 242 110" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round" />
+              <path d="M256 66 Q274 92 256 118" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round" />
+              <rect x="0" y="148" width="360" height="32" fill="#86efac" stroke="#15803d" stroke-width="3" />
+              <text x="155" y="168" font-size="15" font-weight="bold" fill="#0f172a">2:00 PM • AFTERNOON</text>
+            </svg>
+          `;
+
+        case 'eveningLanterns':
+          return `
+            <svg viewBox="0 0 360 180" class="w-full ${hClass} rounded-2xl border-2 border-indigo-400 bg-indigo-950 select-none" role="img" aria-label="Sunset and early evening with glowing lanterns and stars">
+              <rect width="360" height="180" fill="#1e1b4b" />
+              <path d="M0 120 Q180 78 360 120 L360 180 L0 180 Z" fill="#ea580c" opacity="0.55" />
+              <circle cx="290" cy="46" r="6" fill="#fde047" />
+              <circle cx="245" cy="34" r="4.5" fill="#fde047" />
+              <circle cx="320" cy="74" r="4" fill="#fde047" />
+              <line x1="100" y1="0" x2="100" y2="54" stroke="#f8fafc" stroke-width="3" />
+              <rect x="80" y="54" width="40" height="48" rx="14" fill="#fbbf24" stroke="#fef08a" stroke-width="3" />
+              <line x1="190" y1="0" x2="190" y2="66" stroke="#f8fafc" stroke-width="3" />
+              <rect x="170" y="66" width="40" height="48" rx="14" fill="#fb923c" stroke="#fed7aa" stroke-width="3" />
+              <rect x="0" y="146" width="360" height="34" fill="#1e293b" stroke="#475569" stroke-width="3" />
+              <text x="148" y="168" font-size="15" font-weight="bold" fill="#fde047">6:30 PM • EVENING</text>
+            </svg>
+          `;
+
+        case 'nightMoonStar':
+          return `
+            <svg viewBox="0 0 360 180" class="w-full ${hClass} rounded-2xl border-2 border-slate-700 bg-slate-950 select-none" role="img" aria-label="Bedtime crescent moon and sleepy stars">
+              <rect width="360" height="180" fill="#090d16" />
+              <path d="M120 42 A38 38 0 1 0 156 96 A30 30 0 1 1 120 42 Z" fill="#fde047" stroke="#facc15" stroke-width="2" />
+              <polygon points="235,38 241,52 256,53 244,63 248,78 235,70 222,78 226,63 214,53 229,52" fill="#fef08a" />
+              <circle cx="72" cy="44" r="4" fill="#fde68a" />
+              <circle cx="285" cy="94" r="4" fill="#fde68a" />
+              <text x="188" y="124" font-size="18" font-weight="bold" fill="#93c5fd">Zzz...</text>
+              <rect x="0" y="148" width="360" height="32" fill="#1e1b4b" stroke="#312e81" stroke-width="3" />
+              <text x="142" y="168" font-size="15" font-weight="bold" fill="#e2e8f0">BEDTIME • GOOD NIGHT</text>
+            </svg>
+          `;
+
+        case 'askHowAreYou':
+          return `
+            <svg viewBox="0 0 360 180" class="w-full ${hClass} rounded-2xl border-2 border-sky-300 bg-sky-50 select-none" role="img" aria-label="Two friends asking How are you today">
+              <rect width="360" height="180" fill="#e0f2fe" />
+              <circle cx="96" cy="76" r="24" fill="#fed7aa" stroke="#0f172a" stroke-width="3.5" />
+              <circle cx="88" cy="72" r="3" fill="#0f172a" />
+              <circle cx="104" cy="72" r="3" fill="#0f172a" />
+              <path d="M88 84 Q96 92 104 84" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />
+              <path d="M64 148 Q96 104 128 148 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="3.5" />
+              <rect x="145" y="26" width="175" height="56" rx="18" fill="#ffffff" stroke="#0284c7" stroke-width="3.5" />
+              <text x="158" y="51" font-size="15" font-weight="bold" fill="#0f172a">How are you</text>
+              <text x="158" y="71" font-size="15" font-weight="bold" fill="#0284c7">today? 😊</text>
+              <rect x="0" y="146" width="360" height="34" fill="#bbf7d0" stroke="#16a34a" stroke-width="3" />
+            </svg>
+          `;
+
+        case 'replyFineThankYou':
+          return `
+            <svg viewBox="0 0 360 180" class="w-full ${hClass} rounded-2xl border-2 border-emerald-300 bg-emerald-50 select-none" role="img" aria-label="Happy smiling child answering I am fine thank you">
+              <rect width="360" height="180" fill="#dcfce7" />
+              <circle cx="92" cy="82" r="26" fill="#fde68a" stroke="#0f172a" stroke-width="3.5" />
+              <circle cx="83" cy="77" r="3.5" fill="#0f172a" />
+              <circle cx="101" cy="77" r="3.5" fill="#0f172a" />
+              <path d="M81 89 Q92 101 103 89" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M58 148 Q92 110 126 148 Z" fill="#4ade80" stroke="#0f172a" stroke-width="3.5" />
+              <rect x="142" y="34" width="192" height="58" rx="18" fill="#ffffff" stroke="#16a34a" stroke-width="3.5" />
+              <text x="155" y="59" font-size="15" font-weight="bold" fill="#0f172a">I'm fine,</text>
+              <text x="155" y="80" font-size="15" font-weight="bold" fill="#15803d">thank you! 🌟</text>
+              <rect x="0" y="146" width="360" height="34" fill="#86efac" stroke="#15803d" stroke-width="3" />
+            </svg>
+          `;
+
+        case 'niceToMeetYou':
+          return `
+            <svg viewBox="0 0 360 180" class="w-full ${hClass} rounded-2xl border-2 border-amber-300 bg-amber-50 select-none" role="img" aria-label="Two kids shaking hands and smiling when meeting for the first time">
+              <rect width="360" height="180" fill="#fef9c3" />
+              <circle cx="104" cy="72" r="22" fill="#fed7aa" stroke="#0f172a" stroke-width="3.5" />
+              <circle cx="97" cy="69" r="3" fill="#0f172a" />
+              <circle cx="111" cy="69" r="3" fill="#0f172a" />
+              <path d="M97 79 Q104 86 111 79" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />
+              <path d="M76 144 Q104 100 132 144 Z" fill="#f97316" stroke="#0f172a" stroke-width="3.5" />
+              <circle cx="256" cy="72" r="22" fill="#fde68a" stroke="#0f172a" stroke-width="3.5" />
+              <circle cx="249" cy="69" r="3" fill="#0f172a" />
+              <circle cx="263" cy="69" r="3" fill="#0f172a" />
+              <path d="M249 79 Q256 86 263 79" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />
+              <path d="M228 144 Q256 100 284 144 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="3.5" />
+              <rect x="150" y="114" width="60" height="22" rx="10" fill="#fbbf24" stroke="#0f172a" stroke-width="3" />
+              <text x="122" y="34" font-size="14" font-weight="bold" fill="#0f172a">🤝 FIRST HELLO!</text>
+              <rect x="0" y="144" width="360" height="36" fill="#bbf7d0" stroke="#16a34a" stroke-width="3" />
+            </svg>
+          `;
+
+        case 'waveGoodbyeSchool':
+          return `
+            <svg viewBox="0 0 360 180" class="w-full ${hClass} rounded-2xl border-2 border-rose-300 bg-rose-50 select-none" role="img" aria-label="Student with backpack waving goodbye at the school gate">
+              <rect width="360" height="180" fill="#fff1f2" />
+              <rect x="218" y="42" width="112" height="104" rx="10" fill="#fde68a" stroke="#0f172a" stroke-width="3.5" />
+              <polygon points="210,42 274,14 338,42" fill="#ef4444" stroke="#0f172a" stroke-width="3.5" />
+              <rect x="256" y="96" width="36" height="50" fill="#38bdf8" stroke="#0f172a" stroke-width="3" />
+              <circle cx="105" cy="72" r="22" fill="#fed7aa" stroke="#0f172a" stroke-width="3.5" />
+              <circle cx="98" cy="69" r="3" fill="#0f172a" />
+              <circle cx="112" cy="69" r="3" fill="#0f172a" />
+              <path d="M98 79 Q105 86 112 79" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />
+              <path d="M78 146 Q105 100 132 146 Z" fill="#fbbf24" stroke="#0f172a" stroke-width="3.5" />
+              <path d="M126 112 L152 74" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
+              <circle cx="156" cy="68" r="10" fill="#fde047" stroke="#0f172a" stroke-width="3" />
+              <text x="150" y="34" font-size="14" font-weight="bold" fill="#be123c">👋 WAVING BYE</text>
+              <rect x="0" y="146" width="360" height="34" fill="#86efac" stroke="#15803d" stroke-width="3" />
+            </svg>
+          `;
+
+        case 'seeYouLaterFriend':
+          return `
+            <svg viewBox="0 0 360 180" class="w-full ${hClass} rounded-2xl border-2 border-cyan-300 bg-cyan-50 select-none" role="img" aria-label="Friends parting on a sunny path saying see you later">
+              <rect width="360" height="180" fill="#ecfeff" />
+              <circle cx="295" cy="46" r="24" fill="#fde047" stroke="#f59e0b" stroke-width="3.5" />
+              <circle cx="105" cy="78" r="22" fill="#bbf7d0" stroke="#0f172a" stroke-width="3.5" />
+              <circle cx="98" cy="75" r="3" fill="#0f172a" />
+              <circle cx="112" cy="75" r="3" fill="#0f172a" />
+              <path d="M98 85 Q105 92 112 85" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />
+              <path d="M78 148 Q105 106 132 148 Z" fill="#22d3ee" stroke="#0f172a" stroke-width="3.5" />
+              <path d="M160 72 L212 72" stroke="#0284c7" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 6" />
+              <polygon points="212,64 226,72 212,80" fill="#0284c7" />
+              <text x="148" y="42" font-size="14" font-weight="bold" fill="#0f172a">UNTIL NEXT TIME</text>
+              <rect x="0" y="148" width="360" height="32" fill="#86efac" stroke="#15803d" stroke-width="3" />
+            </svg>
+          `;
+
+        case 'niceToMeetYouToo':
+        default:
+          return `
+            <svg viewBox="0 0 360 180" class="w-full ${hClass} rounded-2xl border-2 border-purple-300 bg-purple-50 select-none" role="img" aria-label="Smiling friend replying Nice to meet you too with hearts and stars">
+              <rect width="360" height="180" fill="#f3e8ff" />
+              <circle cx="110" cy="82" r="26" fill="#fed7aa" stroke="#0f172a" stroke-width="3.5" />
+              <circle cx="100" cy="77" r="3.5" fill="#0f172a" />
+              <circle cx="120" cy="77" r="3.5" fill="#0f172a" />
+              <path d="M98 90 Q110 102 122 90" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M76 148 Q110 112 144 148 Z" fill="#c084fc" stroke="#0f172a" stroke-width="3.5" />
+              <rect x="164" y="34" width="174" height="58" rx="18" fill="#ffffff" stroke="#7e22ce" stroke-width="3.5" />
+              <text x="176" y="59" font-size="14" font-weight="bold" fill="#0f172a">Nice to meet</text>
+              <text x="176" y="80" font-size="14" font-weight="bold" fill="#6b21a8">you too! 💜</text>
+              <rect x="0" y="148" width="360" height="32" fill="#bbf7d0" stroke="#16a34a" stroke-width="3" />
+            </svg>
+          `;
+      }
+    }
+
+    // =========================================================================
+    // 12 VISUAL INTERACTIVE ROUNDS ACROSS 3 PLAYFUL GAME MODES
+    // =========================================================================
+    const ROUNDS = [
+      // ---------------- MODE 1: SPOT THE PICTURE & GREETING (1-4) ----------------
+      {
+        num: 1,
+        mode: 'Mode 1: Spot the Picture & Greeting',
+        title: 'Sunrise Morning Picture',
+        scene: 'morningSunBirds',
+        speakCue: 'Good morning!',
+        prompt: 'Look at the bright morning sun and birds! Which greeting matches this picture?',
+        idPrompt: 'Lihat matahari pagi dan burung! Sapaan mana yang cocok dengan gambar ini?',
+        hintId: 'Matahari terbit di pagi hari = "Good morning!" (Selamat pagi!).',
+        options: [
+          { phrase: 'Good morning!', scene: 'morningSunBirds', badge: '☀️ Dawn & Birds' },
+          { phrase: 'Good night!', scene: 'nightMoonStar', badge: '🌙 Sleepy Moon' },
+          { phrase: 'Goodbye!', scene: 'waveGoodbyeSchool', badge: '👋 Waving Bye' }
+        ],
+        answer: 'Good morning!',
+        winEn: 'Spot on! "Good morning!" fits the bright morning sun and birds.',
+        winId: 'Tepat sekali! "Good morning!" cocok untuk pagi hari yang cerah.'
+      },
+      {
+        num: 2,
+        mode: 'Mode 1: Spot the Picture & Greeting',
+        title: 'Afternoon School Bell Scene',
+        scene: 'afternoonBell',
+        speakCue: 'Good afternoon!',
+        prompt: 'The afternoon sun is high and the school bell rings! Pick the matching greeting.',
+        idPrompt: 'Matahari siang/sore bersinar dan bel sekolah berbunyi! Pilih sapaan yang sesuai.',
+        hintId: 'Waktu siang/sore = "Good afternoon!" (Selamat siang/sore!).',
+        options: [
+          { phrase: 'Good morning!', scene: 'morningSunBirds', badge: '🌅 Morning Sun' },
+          { phrase: 'Good afternoon!', scene: 'afternoonBell', badge: '🔔 2:00 PM Bell' },
+          { phrase: 'Good evening!', scene: 'eveningLanterns', badge: '🏮 Lanterns' }
+        ],
+        answer: 'Good afternoon!',
+        winEn: 'Great eye! "Good afternoon!" matches the afternoon bell scene.',
+        winId: 'Hebat! "Good afternoon!" sesuai dengan suasana siang/sore.'
+      },
+      {
+        num: 3,
+        mode: 'Mode 1: Spot the Picture & Greeting',
+        title: 'Bedtime Moon & Stars',
+        scene: 'nightMoonStar',
+        speakCue: 'Good night!',
+        prompt: 'The crescent moon and sleepy stars are out! Which parting phrase do we say at bedtime?',
+        idPrompt: 'Bulan sabit dan bintang tidur sudah muncul! Salam perpisahan apa yang diucapkan saat mau tidur?',
+        hintId: 'Saat berpisah malam hari atau mau tidur = "Good night!" (Selamat malam!).',
+        options: [
+          { phrase: 'Good afternoon!', scene: 'afternoonBell', badge: '☀️ Afternoon' },
+          { phrase: 'Hello!', scene: 'niceToMeetYou', badge: '🤝 First Hello' },
+          { phrase: 'Good night!', scene: 'nightMoonStar', badge: '⭐ Bedtime Zzz' }
+        ],
+        answer: 'Good night!',
+        winEn: 'Sweet dreams! We say "Good night!" when it is bedtime or parting at night.',
+        winId: 'Selamat malam! Kita ucapkan "Good night!" saat malam hari atau mau tidur.'
+      },
+      {
+        num: 4,
+        mode: 'Mode 1: Spot the Picture & Greeting',
+        title: 'Waving Goodbye at School',
+        scene: 'waveGoodbyeSchool',
+        speakCue: 'Goodbye!',
+        prompt: 'A student waves at the school gate after class! Which parting word matches this picture?',
+        idPrompt: 'Seorang siswa melambaikan tangan di gerbang sekolah! Kata perpisahan mana yang cocok?',
+        hintId: 'Melambaikan tangan saat pulang/berpisah = "Goodbye!" (Selamat tinggal!).',
+        options: [
+          { phrase: 'Goodbye!', scene: 'waveGoodbyeSchool', badge: '👋 Gate Wave' },
+          { phrase: 'Good morning!', scene: 'morningSunBirds', badge: '🌅 Sunrise' },
+          { phrase: 'Nice to meet you!', scene: 'niceToMeetYou', badge: '🤝 Handshake' }
+        ],
+        answer: 'Goodbye!',
+        winEn: 'Nice work! "Goodbye!" matches waving farewell at the school gate.',
+        winId: 'Bagus! "Goodbye!" cocok saat melambaikan tangan berpamitan.'
+      },
+
+      // ---------------- MODE 2: PICTURE-TO-PHRASE BUILDER (5-8) ----------------
+      {
+        num: 5,
+        mode: 'Mode 2: Picture-to-Phrase Builder',
+        title: 'Asking How a Friend Feels',
+        scene: 'askHowAreYou',
+        speakCue: 'How are you today?',
+        prompt: 'Look at the picture asking a friend about their day. Build the phrase: "How are you today?"',
+        idPrompt: 'Lihat gambar yang menanyakan kabar teman. Susun kalimat: "How are you today?"',
+        hintId: '"How are you today?" artinya "Apa kabarmu hari ini?".',
+        tiles: ['How', 'are', 'you', 'today?', 'bye'],
+        targetPhrase: 'How are you today?',
+        winEn: 'Awesome building! "How are you today?" asks how someone is doing.',
+        winId: 'Keren! "How are you today?" menanyakan kabar seseorang hari ini.'
+      },
+      {
+        num: 6,
+        mode: 'Mode 2: Picture-to-Phrase Builder',
+        title: 'Answering "I\'m fine, thank you."',
+        scene: 'replyFineThankYou',
+        speakCue: "I'm fine, thank you.",
+        prompt: 'Look at the happy smiling friend! Tap the word tiles to build: "I\'m fine, thank you."',
+        idPrompt: 'Lihat teman yang tersenyum ceria! Ketuk kartu kata untuk menyusun: "I\'m fine, thank you."',
+        hintId: '"I\'m fine, thank you." artinya "Saya baik, terima kasih.".',
+        tiles: ["I'm", 'fine,', 'thank', 'you.', 'night'],
+        targetPhrase: "I'm fine, thank you.",
+        winEn: 'Polite and clear! "I\'m fine, thank you." is a great answer.',
+        winId: 'Sopan dan jelas! "I\'m fine, thank you." jawaban yang sangat bagus.'
+      },
+      {
+        num: 7,
+        mode: 'Mode 2: Picture-to-Phrase Builder',
+        title: 'Meeting Someone New',
+        scene: 'niceToMeetYou',
+        speakCue: 'Nice to meet you!',
+        prompt: 'Two kids shake hands for the first time! Build: "Nice to meet you!"',
+        idPrompt: 'Dua anak berjabat tangan saat berkenalan! Susun kalimat: "Nice to meet you!"',
+        hintId: '"Nice to meet you!" artinya "Senang bertemu denganmu!".',
+        tiles: ['Nice', 'to', 'meet', 'you!', 'fine'],
+        targetPhrase: 'Nice to meet you!',
+        winEn: 'Friendly! We say "Nice to meet you!" when meeting someone new.',
+        winId: 'Ramah sekali! Kita ucapkan "Nice to meet you!" saat berkenalan.'
+      },
+      {
+        num: 8,
+        mode: 'Mode 2: Picture-to-Phrase Builder',
+        title: 'Saying Good Night at Bedtime',
+        scene: 'nightMoonStar',
+        speakCue: 'Good night!',
+        prompt: 'Look at the moon and stars before sleep! Tap the tiles to build: "Good night!"',
+        idPrompt: 'Lihat bulan dan bintang sebelum tidur! Ketuk kartu kata untuk menyusun: "Good night!"',
+        hintId: '"Good night!" artinya "Selamat malam!" saat mau tidur/berpisah malam hari.',
+        tiles: ['Good', 'night!', 'morning', 'hi'],
+        targetPhrase: 'Good night!',
+        winEn: 'Super! "Good night!" is the bedtime parting phrase.',
+        winId: 'Hebat! "Good night!" adalah salam perpisahan saat malam/tidur.'
+      },
+
+      // ---------------- MODE 3: VISUAL SCENE MATCH (9-12) ----------------
+      {
+        num: 9,
+        mode: 'Mode 3: Visual Scene Match',
+        title: 'Match the Picture: "Good evening!"',
+        scene: 'eveningLanterns',
+        speakCue: 'Good evening!',
+        prompt: 'Listen and tap the picture that shows "Good evening!"',
+        idPrompt: 'Dengarkan lalu ketuk gambar yang menunjukkan "Good evening!"',
+        hintId: '"Good evening!" cocok untuk gambar lentera sore/malam hari.',
+        options: [
+          { phrase: 'Good morning!', scene: 'morningSunBirds', badge: '☀️ Morning Sun' },
+          { phrase: 'Good evening!', scene: 'eveningLanterns', badge: '🏮 Evening Lanterns' },
+          { phrase: 'Nice to meet you!', scene: 'niceToMeetYou', badge: '🤝 First Hello' }
+        ],
+        answer: 'Good evening!',
+        winEn: 'Bravo! The glowing evening lanterns match "Good evening!".',
+        winId: 'Brilian! Lentera sore/malam cocok dengan "Good evening!".'
+      },
+      {
+        num: 10,
+        mode: 'Mode 3: Visual Scene Match',
+        title: 'Match the Picture: "How are you today?"',
+        scene: 'askHowAreYou',
+        speakCue: 'How are you today?',
+        prompt: 'Which picture shows a friend asking "How are you today?"',
+        idPrompt: 'Gambar mana yang menunjukkan teman bertanya "How are you today?"',
+        hintId: 'Cari gambar dengan gelembung pertanyaan "How are you today?".',
+        options: [
+          { phrase: 'How are you today?', scene: 'askHowAreYou', badge: '❓ Asking Kabar' },
+          { phrase: 'Good night!', scene: 'nightMoonStar', badge: '🌙 Bedtime' },
+          { phrase: 'Goodbye!', scene: 'waveGoodbyeSchool', badge: '👋 Waving Bye' }
+        ],
+        answer: 'How are you today?',
+        winEn: 'Great match! That picture shows asking "How are you today?".',
+        winId: 'Cocok sekali! Gambar tersebut menunjukkan pertanyaan "How are you today?".'
+      },
+      {
+        num: 11,
+        mode: 'Mode 3: Visual Scene Match',
+        title: 'Match the Picture: "See you later!"',
+        scene: 'seeYouLaterFriend',
+        speakCue: 'See you later!',
+        prompt: 'Tap the picture that shows friends parting with "See you later!"',
+        idPrompt: 'Ketuk gambar yang menunjukkan teman berpamitan dengan "See you later!"',
+        hintId: '"See you later!" berarti "Sampai jumpa nanti!" saat berpisah sementara.',
+        options: [
+          { phrase: 'Good afternoon!', scene: 'afternoonBell', badge: '🔔 2:00 PM Bell' },
+          { phrase: 'See you later!', scene: 'seeYouLaterFriend', badge: '➡️ Until Next Time' },
+          { phrase: "I'm fine, thank you.", scene: 'replyFineThankYou', badge: '😊 Feeling Fine' }
+        ],
+        answer: 'See you later!',
+        winEn: 'Spot on! "See you later!" matches parting until next time.',
+        winId: 'Tepat! "See you later!" cocok untuk salam berpisah sampai jumpa nanti.'
+      },
+      {
+        num: 12,
+        mode: 'Mode 3: Visual Scene Match',
+        title: 'Match the Picture: "Nice to meet you too!"',
+        scene: 'niceToMeetYouToo',
+        speakCue: 'Nice to meet you too!',
+        prompt: 'Pick the picture that shows the warm reply "Nice to meet you too!"',
+        idPrompt: 'Pilih gambar yang menunjukkan balasan hangat "Nice to meet you too!"',
+        hintId: '"Nice to meet you too!" artinya "Senang bertemu denganmu juga!".',
+        options: [
+          { phrase: 'Good morning!', scene: 'morningSunBirds', badge: '🌅 Morning Sun' },
+          { phrase: 'Goodbye!', scene: 'waveGoodbyeSchool', badge: '👋 Gate Wave' },
+          { phrase: 'Nice to meet you too!', scene: 'niceToMeetYouToo', badge: '💜 Friendly Reply' }
+        ],
+        answer: 'Nice to meet you too!',
+        winEn: 'Final star earned! "Nice to meet you too!" is a friendly reply.',
+        winId: 'Bintang terakhir tercapai! "Nice to meet you too!" balasan yang ramah.'
+      }
+    ];
+
+    // =========================================================================
+    // DOM REFERENCES & RENDERERS
+    // =========================================================================
+    const mainEl = document.getElementById('studio-main');
+    const stagePickerEl = document.getElementById('stage-picker');
+    const starsTextEl = document.getElementById('stars-text');
+    const scoreTextEl = document.getElementById('score-text');
+    const progressBarEl = document.getElementById('stars-progress-bar');
+    const btnToggleIdEl = document.getElementById('btn-toggle-id');
+    const idToggleLabelEl = document.getElementById('id-toggle-label');
+    const btnToggleSfxEl = document.getElementById('btn-toggle-sfx');
+    const sfxIconEl = document.getElementById('sfx-icon');
+    const sfxLabelEl = document.getElementById('sfx-label');
+    const guideModalEl = document.getElementById('guide-modal');
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function idSubtext(phraseOrIdText) {
+      if (!state.showIdTranslation) return '';
+      const translated = ID_TRANSLATIONS[phraseOrIdText] || phraseOrIdText;
+      if (!translated) return '';
+      return `<span class="block text-xs font-extrabold text-amber-950 bg-amber-100/95 border border-amber-300 rounded-xl px-2.5 py-1 mt-1.5">🇮🇩 ${esc(translated)}</span>`;
+    }
+
+    function syncHeader() {
+      const stars = state.starsEarned.filter(Boolean).length;
+      const pct = Math.round((stars / ROUNDS.length) * 100);
+
+      starsTextEl.textContent = `${stars} / ${ROUNDS.length}`;
+      scoreTextEl.textContent = String(state.score);
+      progressBarEl.style.width = `${pct}%`;
+
+      idToggleLabelEl.textContent = state.showIdTranslation ? 'ID Translation: ON' : 'ID Translation: OFF';
+      btnToggleIdEl.setAttribute('aria-pressed', String(state.showIdTranslation));
+      btnToggleIdEl.className = state.showIdTranslation
+        ? 'btn-studio bg-amber-300 hover:bg-amber-400 text-slate-950 border-2 border-amber-600 font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-2xl shadow-[0_3px_0_#b45309] flex items-center gap-1.5'
+        : 'btn-studio bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-400 font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-2xl shadow-[0_3px_0_#d97706] flex items-center gap-1.5';
+
+      sfxIconEl.textContent = state.sfxEnabled ? '🔊' : '🔇';
+      sfxLabelEl.textContent = state.sfxEnabled ? 'SFX: ON' : 'SFX: OFF';
+      btnToggleSfxEl.setAttribute('aria-pressed', String(state.sfxEnabled));
+
+      stagePickerEl.innerHTML = ROUNDS.map((r, idx) => {
+        const starMark = state.starsEarned[idx] ? '⭐ ' : '';
+        return `<option value="${idx}" ${state.currentRoundIndex === idx ? 'selected' : ''}>${starMark}Round ${r.num}</option>`;
+      }).join('');
+    }
+
+    function renderRoundStage() {
+      const round = ROUNDS[state.currentRoundIndex];
+      const isMode2 = Array.isArray(round.tiles);
+      const isStarWon = state.starsEarned[state.currentRoundIndex];
+
+      const headerCard = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-slate-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="bg-sky-100 text-sky-950 border border-sky-300 font-extrabold text-xs sm:text-sm px-3 py-1 rounded-full">
+              ${esc(round.mode)}
+            </span>
+            <span class="bg-amber-100 text-amber-950 border border-amber-300 font-extrabold text-xs sm:text-sm px-3 py-1 rounded-full">
+              Round ${round.num} of ${ROUNDS.length}
+            </span>
+            ${isStarWon ? '<span class="bg-emerald-100 text-emerald-900 border border-emerald-400 font-extrabold text-xs px-3 py-1 rounded-full">⭐ Star Earned</span>' : ''}
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="btn-prev-round"
+              ${state.currentRoundIndex === 0 ? 'disabled' : ''}
+              class="btn-studio bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-800 border border-slate-300 font-extrabold text-xs sm:text-sm px-3 py-1.5 rounded-xl"
+            >
+              ⬅ Prev
+            </button>
+            <button
+              type="button"
+              id="btn-next-round"
+              class="btn-studio bg-sky-100 hover:bg-sky-200 text-sky-950 border border-sky-300 font-extrabold text-xs sm:text-sm px-3 py-1.5 rounded-xl"
+            >
+              ${state.currentRoundIndex < ROUNDS.length - 1 ? 'Next ➡' : 'Summary 🏆'}
+            </button>
+          </div>
+        </div>
+      `;
+
+      let activityHtml = '';
+      if (!isMode2) {
+        activityHtml = renderChoiceRound(round);
+      } else {
+        activityHtml = renderBuilderRound(round);
+      }
+
+      const fb = state.feedback;
+      const feedbackHtml = fb
+        ? `
+          <div class="mt-5 rounded-3xl p-4 border-2 ${
+            fb.type === 'win'
+              ? 'bg-emerald-50 border-emerald-400 text-emerald-950 animate-pop-card'
+              : 'bg-rose-50 border-rose-300 text-rose-950 animate-wiggle-retry'
+          }">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="font-extrabold text-sm sm:text-base">${esc(fb.en)}</p>
+                ${
+                  state.showIdTranslation && fb.id
+                    ? `<p class="text-xs sm:text-sm font-bold text-amber-950 bg-white/85 border border-amber-300 rounded-xl px-3 py-1.5 mt-1.5">🇮🇩 ${esc(fb.id)}</p>`
+                    : ''
+                }
+              </div>
+              ${
+                fb.type === 'win'
+                  ? `<button
+                       type="button"
+                       id="btn-continue-after-win"
+                       class="btn-studio bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-600 hover:to-green-600 text-white font-studio font-bold text-sm sm:text-base px-5 py-2.5 rounded-2xl shadow-[0_4px_0_#047857]"
+                     >
+                       ${state.currentRoundIndex < ROUNDS.length - 1 ? 'Next Round ➡️' : 'See Celebration 🏆'}
+                     </button>`
+                  : `<button
+                       type="button"
+                       id="btn-try-again-round"
+                       class="btn-studio bg-amber-300 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl"
+                     >
+                       Try Again
+                     </button>`
+              }
+            </div>
+          </div>
+        `
+        : '';
+
+      mainEl.innerHTML = `
+        <section class="bg-white/95 border-4 border-sky-300 rounded-3xl p-4 sm:p-7 shadow-[0_9px_0_#7dd3fc] animate-pop-card">
+          ${headerCard}
+          ${activityHtml}
+          ${feedbackHtml}
+        </section>
+      `;
+
+      bindRoundControls(round);
+    }
+
+    function renderChoiceRound(round) {
+      const isSceneMatch = round.num >= 9;
+
+      return `
+        <div class="space-y-5">
+          <!-- Main Visual Scene & Audio Prompt -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-gradient-to-r from-sky-50 via-amber-50 to-emerald-50 border-2 border-amber-200 rounded-3xl p-4">
+            <div class="md:col-span-5">
+              ${renderSceneSvg(round.scene, false)}
+            </div>
+            <div class="md:col-span-7 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="font-studio text-xl sm:text-2xl font-bold text-slate-900">
+                  ${esc(round.title)}
+                </h2>
+                <button
+                  type="button"
+                  data-speak="${esc(round.speakCue)}"
+                  class="speak-btn btn-studio bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-[0_3px_0_#0369a1] flex items-center gap-1.5"
+                >
+                  <span>🔈</span>
+                  <span>Hear English</span>
+                </button>
+              </div>
+
+              <p class="font-bold text-slate-800 text-sm sm:text-base leading-relaxed">
+                ${esc(round.prompt)}
+              </p>
+
+              ${
+                state.showIdTranslation
+                  ? `<div class="bg-amber-100 border border-amber-300 rounded-2xl px-3.5 py-2 text-xs sm:text-sm font-bold text-amber-950 space-y-1">
+                       <p>🇮🇩 ${esc(round.idPrompt)}</p>
+                       <p class="text-amber-900">💡 ${esc(round.hintId)}</p>
+                     </div>`
+                  : ''
+              }
+            </div>
+          </div>
+
+          <!-- 3 Illustrated Choice Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            ${round.options.map((opt, idx) => {
+              const isPicked = state.selectedChoice === opt.phrase;
+              const isRight = opt.phrase === round.answer;
+              let cardStyle = 'bg-white hover:bg-sky-50/90 border-sky-300 text-slate-900 shadow-[0_5px_0_#38bdf8]';
+              if (isPicked && isRight) {
+                cardStyle = 'bg-emerald-100 border-emerald-500 text-emerald-950 shadow-[0_5px_0_#10b981]';
+              } else if (isPicked && !isRight) {
+                cardStyle = 'bg-rose-100 border-rose-400 text-rose-950 shadow-[0_5px_0_#f43f5e]';
+              }
+
+              return `
+                <button
+                  type="button"
+                  data-choice-phrase="${esc(opt.phrase)}"
+                  data-choice-idx="${idx}"
+                  class="choice-card btn-studio rounded-3xl p-3.5 border-3 text-left flex flex-col justify-between gap-2.5 ${cardStyle}"
+                >
+                  ${renderSceneSvg(opt.scene, true)}
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="text-xs font-extrabold bg-amber-100 text-amber-950 px-2.5 py-0.5 rounded-full">
+                      ${esc(opt.badge)}
+                    </span>
+                    ${isPicked && isRight ? '<span class="text-lg">⭐</span>' : ''}
+                  </div>
+                  <div>
+                    <span class="font-studio font-bold text-base sm:text-lg block">
+                      ${isSceneMatch ? esc(opt.badge) : esc(opt.phrase)}
+                    </span>
+                    ${idSubtext(opt.phrase)}
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBuilderRound(round) {
+      const assembledText = state.builtTiles.join(' ').trim();
+
+      return `
+        <div class="space-y-5">
+          <!-- Illustrated Scene & Prompt -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-gradient-to-r from-amber-50 via-sky-50 to-emerald-50 border-2 border-amber-200 rounded-3xl p-4">
+            <div class="md:col-span-5">
+              ${renderSceneSvg(round.scene, false)}
+            </div>
+            <div class="md:col-span-7 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="font-studio text-xl sm:text-2xl font-bold text-slate-900">
+                  ${esc(round.title)}
+                </h2>
+                <button
+                  type="button"
+                  data-speak="${esc(round.targetPhrase)}"
+                  class="speak-btn btn-studio bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-[0_3px_0_#0369a1] flex items-center gap-1.5"
+                >
+                  <span>🔈</span>
+                  <span>Hear Phrase</span>
+                </button>
+              </div>
+
+              <p class="font-bold text-slate-800 text-sm sm:text-base leading-relaxed">
+                ${esc(round.prompt)}
+              </p>
+
+              ${
+                state.showIdTranslation
+                  ? `<div class="bg-amber-100 border border-amber-300 rounded-2xl px-3.5 py-2 text-xs sm:text-sm font-bold text-amber-950 space-y-1">
+                       <p>🇮🇩 ${esc(round.idPrompt)}</p>
+                       <p class="text-amber-900">💡 ${esc(round.hintId)}</p>
+                     </div>`
+                  : ''
+              }
+            </div>
+          </div>
+
+          <!-- Assembled Phrase Tray -->
+          <div class="bg-sky-50 border-2 border-sky-300 rounded-3xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-sky-900">
+                Your Phrase Tray:
+              </span>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  id="btn-tile-undo"
+                  ${state.builtTiles.length === 0 ? 'disabled' : ''}
+                  class="btn-studio bg-white hover:bg-amber-100 disabled:opacity-40 text-slate-900 border-2 border-amber-300 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-xl"
+                >
+                  ↩ Undo
+                </button>
+                <button
+                  type="button"
+                  id="btn-tile-clear"
+                  ${state.builtTiles.length === 0 ? 'disabled' : ''}
+                  class="btn-studio bg-rose-100 hover:bg-rose-200 disabled:opacity-40 text-rose-900 border-2 border-rose-300 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-xl"
+                >
+                  🗑️ Clear
+                </button>
+              </div>
+            </div>
+
+            <div class="min-h-[60px] bg-white border-2 border-dashed border-sky-300 rounded-2xl p-3 flex flex-wrap items-center gap-2">
+              ${
+                state.builtTiles.length > 0
+                  ? state.builtTiles.map((word, i) => `
+                      <span class="bg-amber-300 text-slate-950 border-2 border-amber-500 font-studio font-bold text-base sm:text-lg px-3.5 py-1.5 rounded-2xl shadow-[0_3px_0_#b45309]">
+                        ${i + 1}. ${esc(word)}
+                      </span>
+                    `).join('')
+                  : '<span class="text-slate-400 font-bold text-sm">Tap word tiles below to build the English phrase...</span>'
+              }
+            </div>
+
+            ${
+              state.showIdTranslation && assembledText
+                ? `<p class="text-xs sm:text-sm font-bold text-amber-950 bg-amber-100/90 border border-amber-300 rounded-xl px-3 py-1.5">
+                     🇮🇩 Susunanmu: <strong>${esc(assembledText)}</strong>
+                   </p>`
+                : ''
+            }
+          </div>
+
+          <!-- Tap-to-Assemble Word Tiles -->
+          <div class="flex flex-wrap gap-2.5">
+            ${round.tiles.map((tileWord, idx) => `
+              <button
+                type="button"
+                data-tile-word="${esc(tileWord)}"
+                data-tile-idx="${idx}"
+                class="word-tile btn-studio bg-white hover:bg-amber-100 text-slate-900 border-3 border-sky-300 font-studio font-bold text-base sm:text-lg px-4 py-2.5 rounded-2xl shadow-[0_4px_0_#38bdf8]"
+              >
+                🧩 ${esc(tileWord)}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Check Built Phrase Button -->
+          <div>
+            <button
+              type="button"
+              id="btn-check-phrase"
+              ${state.builtTiles.length === 0 ? 'disabled' : ''}
+              class="btn-studio bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-600 hover:to-green-600 disabled:opacity-40 text-white font-studio font-bold text-base sm:text-lg px-6 py-3 rounded-2xl shadow-[0_5px_0_#047857]"
+            >
+              ✓ Check My Phrase
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCelebrationSummary() {
+      const starsCount = state.starsEarned.filter(Boolean).length;
+
+      const sceneChipsHtml = ROUNDS.map((r, idx) => {
+        const earned = state.starsEarned[idx];
+        return `
+          <div class="rounded-2xl p-3 border-2 flex items-center gap-3 ${
+            earned
+              ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
+              : 'bg-slate-50 border-slate-200 text-slate-600'
+          }">
+            <div class="w-20 shrink-0">${renderSceneSvg(r.scene, true)}</div>
+            <div class="min-w-0">
+              <span class="text-xs font-extrabold uppercase text-sky-800 block">Round ${r.num}</span>
+              <span class="font-studio font-bold text-sm block truncate">${esc(r.title)}</span>
+              <span class="text-xs font-extrabold">${earned ? '⭐ Star Earned' : '○ Ready to replay'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      mainEl.innerHTML = `
+        <section class="bg-white/95 border-4 border-amber-400 rounded-3xl p-5 sm:p-8 shadow-[0_10px_0_#facc15] space-y-6 animate-pop-card">
+          <div class="text-center space-y-2">
+            <div class="text-6xl animate-float-soft">🏆🌟🎨</div>
+            <h2 class="font-studio text-3xl sm:text-4xl font-bold text-slate-900">
+              Picture Greeting Studio Star!
+            </h2>
+            <p class="font-bold text-slate-700 text-base sm:text-lg">
+              You earned <span class="text-amber-600 font-extrabold">${starsCount} / ${ROUNDS.length} Stars</span> and scored <span class="text-emerald-700 font-extrabold">${state.score} points</span>!
+            </p>
+            ${
+              state.showIdTranslation
+                ? `<p class="text-xs sm:text-sm font-bold text-amber-950 bg-amber-100 border border-amber-300 rounded-2xl px-4 py-2.5 max-w-xl mx-auto">
+                     🇮🇩 Selamat! Kamu meraih ${starsCount} / ${ROUNDS.length} Bintang dan ${state.score} poin di Picture Greeting Studio!
+                   </p>`
+                : ''
+            }
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${sceneChipsHtml}
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button
+              type="button"
+              id="btn-play-again-studio"
+              class="btn-studio bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-600 hover:to-green-600 text-white font-studio font-bold text-lg px-7 py-3.5 rounded-2xl shadow-[0_5px_0_#047857]"
+            >
+              🔄 Play Again
+            </button>
+            <button
+              type="button"
+              id="btn-back-to-round1"
+              class="btn-studio bg-sky-500 hover:bg-sky-600 text-white font-studio font-bold text-lg px-6 py-3.5 rounded-2xl shadow-[0_5px_0_#0369a1]"
+            >
+              🖼️ Back to Round 1
+            </button>
+          </div>
+        </section>
+      `;
+
+      document.getElementById('btn-play-again-studio').addEventListener('click', resetEntireStudio);
+      document.getElementById('btn-back-to-round1').addEventListener('click', () => {
+        playSfx('plop');
+        goToRound(0);
+      });
+    }
+
+    function renderGuideModal() {
+      guideModalEl.classList.toggle('hidden', !state.guideOpen);
+      if (!state.guideOpen) return;
+
+      const guideCards = [
+        { phrase: 'Good morning!', scene: 'morningSunBirds', note: 'Morning sun & birds' },
+        { phrase: 'Good afternoon!', scene: 'afternoonBell', note: 'Afternoon bell' },
+        { phrase: 'Good evening!', scene: 'eveningLanterns', note: 'Evening lanterns' },
+        { phrase: 'Good night!', scene: 'nightMoonStar', note: 'Bedtime moon & stars' },
+        { phrase: 'How are you today?', scene: 'askHowAreYou', note: 'Asking how someone feels' },
+        { phrase: "I'm fine, thank you.", scene: 'replyFineThankYou', note: 'Polite happy reply' },
+        { phrase: 'Nice to meet you!', scene: 'niceToMeetYou', note: 'First meeting handshake' },
+        { phrase: 'See you later!', scene: 'seeYouLaterFriend', note: 'Parting until next time' }
+      ];
+
+      const dialogueLines = [
+        { speaker: 'Budi', text: 'Good morning, Sita. How are you today?', id: 'Selamat pagi, Sita. Apa kabarmu hari ini?' },
+        { speaker: 'Sita', text: "Good morning, Budi. I'm fine, thank you. And you?", id: 'Selamat pagi, Budi. Saya baik, terima kasih. Dan kamu?' },
+        { speaker: 'Budi', text: "I'm fine, too. See you later!", id: 'Saya juga baik. Sampai jumpa nanti!' },
+        { speaker: 'Sita', text: 'See you!', id: 'Sampai jumpa!' }
+      ];
+
+      document.getElementById('guide-content').innerHTML = `
+        <div class="space-y-3">
+          <h3 class="font-studio text-lg font-bold text-slate-900">🖼️ Illustrated Greeting &amp; Parting Cards</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            ${guideCards.map(item => `
+              <div class="bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-3 flex flex-col justify-between gap-2">
+                ${renderSceneSvg(item.scene, true)}
+                <div>
+                  <span class="font-studio font-bold text-base text-slate-900 block">${esc(item.phrase)}</span>
+                  <span class="text-xs font-bold text-slate-600 block">${esc(item.note)}</span>
+                  ${idSubtext(item.phrase)}
+                </div>
+                <button
+                  type="button"
+                  data-speak="${esc(item.phrase)}"
+                  class="speak-btn btn-studio bg-white hover:bg-amber-100 text-sky-900 border border-sky-300 font-extrabold text-xs px-3 py-2 rounded-xl w-full"
+                >
+                  🔈 Listen
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-3xl p-4 sm:p-5 space-y-3">
+          <h3 class="font-studio text-lg font-bold text-slate-900">💬 Budi &amp; Sita's Short Dialogue</h3>
+          <div class="space-y-2.5">
+            ${dialogueLines.map(line => `
+              <div class="bg-white border border-amber-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p class="font-extrabold text-sm sm:text-base text-slate-900">
+                    <span class="text-sky-700">${esc(line.speaker)}:</span> "${esc(line.text)}"
+                  </p>
+                  ${
+                    state.showIdTranslation
+                      ? `<p class="text-xs font-bold text-amber-950 bg-amber-100 rounded-xl px-2.5 py-1 mt-1">🇮🇩 "${esc(line.id)}"</p>`
+                      : ''
+                  }
+                </div>
+                <button
+                  type="button"
+                  data-speak="${esc(line.text)}"
+                  class="speak-btn btn-studio bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl"
+                >
+                  🔈 Speak
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('guide-content').querySelectorAll('.speak-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playSfx('plop');
+          speakEnglish(btn.getAttribute('data-speak'), btn);
+        });
+      });
+    }
+
+    // =========================================================================
+    // INTERACTION & ROUND EVENT BINDERS
+    // =========================================================================
+    function goToRound(idx) {
+      state.currentRoundIndex = Math.max(0, Math.min(ROUNDS.length - 1, idx));
+      state.selectedChoice = null;
+      state.builtTiles = [];
+      state.feedback = null;
+      renderApp();
+    }
+
+    function awardRoundStar(roundIdx, winEn, winId, spoken) {
+      if (!state.starsEarned[roundIdx]) {
+        state.starsEarned[roundIdx] = true;
+        state.score += 100;
+      }
+      state.feedback = { type: 'win', en: winEn, id: winId };
+      playSfx('chime');
+      if (spoken) speakEnglish(spoken);
+      renderApp();
+    }
+
+    function showRetryFeedback(round, customIdNote = '') {
+      state.selectedChoice = null;
+      state.feedback = {
+        type: 'retry',
+        en: 'Good try! Look closely at the picture and try again.',
+        id: customIdNote || round.hintId
+      };
+      playSfx('boing');
+      renderApp();
+    }
+
+    function resetEntireStudio() {
+      playSfx('plop');
+      state.currentRoundIndex = 0;
+      state.score = 0;
+      state.starsEarned = Array(12).fill(false);
+      state.selectedChoice = null;
+      state.builtTiles = [];
+      state.feedback = null;
+      renderApp();
+    }
+
+    function bindRoundControls(round) {
+      mainEl.querySelectorAll('.speak-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playSfx('plop');
+          speakEnglish(btn.getAttribute('data-speak'), btn);
+        });
+      });
+
+      const prevBtn = document.getElementById('btn-prev-round');
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          playSfx('plop');
+          goToRound(state.currentRoundIndex - 1);
+        });
+      }
+
+      const nextBtn = document.getElementById('btn-next-round');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          playSfx('plop');
+          if (state.currentRoundIndex < ROUNDS.length - 1) {
+            goToRound(state.currentRoundIndex + 1);
+          } else {
+            playSfx('fanfare');
+            state.currentRoundIndex = ROUNDS.length; // Celebration view sentinel
+            renderApp();
+          }
+        });
+      }
+
+      const contBtn = document.getElementById('btn-continue-after-win');
+      if (contBtn) {
+        contBtn.addEventListener('click', () => {
+          if (state.currentRoundIndex < ROUNDS.length - 1) {
+            playSfx('plop');
+            goToRound(state.currentRoundIndex + 1);
+          } else {
+            playSfx('fanfare');
+            state.currentRoundIndex = ROUNDS.length;
+            renderApp();
+          }
+        });
+      }
+
+      const retryBtn = document.getElementById('btn-try-again-round');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', () => {
+          playSfx('plop');
+          state.selectedChoice = null;
+          state.builtTiles = [];
+          state.feedback = null;
+          renderApp();
+        });
+      }
+
+      // Mode 1 & Mode 3 Choice Cards
+      mainEl.querySelectorAll('.choice-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const chosenPhrase = card.getAttribute('data-choice-phrase');
+          state.selectedChoice = chosenPhrase;
+          if (chosenPhrase === round.answer) {
+            awardRoundStar(state.currentRoundIndex, round.winEn, round.winId, round.answer);
+          } else {
+            showRetryFeedback(round);
+          }
+        });
+      });
+
+      // Mode 2 Builder Tiles
+      mainEl.querySelectorAll('.word-tile').forEach(tile => {
+        tile.addEventListener('click', () => {
+          playSfx('plop');
+          const word = tile.getAttribute('data-tile-word');
+          state.builtTiles.push(word);
+          state.feedback = null;
+          renderApp();
+        });
+      });
+
+      const undoBtn = document.getElementById('btn-tile-undo');
+      if (undoBtn) {
+        undoBtn.addEventListener('click', () => {
+          playSfx('plop');
+          state.builtTiles.pop();
+          state.feedback = null;
+          renderApp();
+        });
+      }
+
+      const clearTilesBtn = document.getElementById('btn-tile-clear');
+      if (clearTilesBtn) {
+        clearTilesBtn.addEventListener('click', () => {
+          playSfx('plop');
+          state.builtTiles = [];
+          state.feedback = null;
+          renderApp();
+        });
+      }
+
+      const checkPhraseBtn = document.getElementById('btn-check-phrase');
+      if (checkPhraseBtn) {
+        checkPhraseBtn.addEventListener('click', () => {
+          const builtStr = state.builtTiles.join(' ').trim();
+          if (builtStr === round.targetPhrase) {
+            awardRoundStar(state.currentRoundIndex, round.winEn, round.winId, round.targetPhrase);
+          } else {
+            showRetryFeedback(round);
+          }
+        });
+      }
+    }
+
+    function renderApp() {
+      syncHeader();
+      renderGuideModal();
+
+      if (state.currentRoundIndex >= ROUNDS.length) {
+        renderCelebrationSummary();
+      } else {
+        renderRoundStage();
+      }
+    }
+
+    // =========================================================================
+    // GLOBAL HEADER & MODAL EVENTS
+    // =========================================================================
+    document.getElementById('btn-logo-home').addEventListener('click', () => {
+      playSfx('plop');
+      goToRound(0);
+    });
+
+    btnToggleIdEl.addEventListener('click', () => {
+      state.showIdTranslation = !state.showIdTranslation;
+      playSfx('plop');
+      renderApp();
+    });
+
+    btnToggleSfxEl.addEventListener('click', () => {
+      state.sfxEnabled = !state.sfxEnabled;
+      syncHeader();
+      if (state.sfxEnabled) playSfx('plop');
+    });
+
+    document.getElementById('btn-open-guide').addEventListener('click', () => {
+      playSfx('plop');
+      state.guideOpen = true;
+      renderGuideModal();
+    });
+
+    document.getElementById('btn-close-guide').addEventListener('click', () => {
+      playSfx('plop');
+      state.guideOpen = false;
+      renderGuideModal();
+    });
+
+    guideModalEl.addEventListener('click', e => {
+      if (e.target === guideModalEl) {
+        state.guideOpen = false;
+        renderGuideModal();
+      }
+    });
+
+    stagePickerEl.addEventListener('change', e => {
+      playSfx('plop');
+      goToRound(Number(e.target.value));
+    });
+
+    document.getElementById('btn-reset-studio').addEventListener('click', resetEntireStudio);
+
+    // Initial Render
+    renderApp();
+  </script>
+</body>
+</html>
